@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import logo from './assets/canva/001e70fae41cef8345614bb039ca4eec.png'
 import heroArt from './assets/canva/1973b7529956c499ed92751f3699c009.jpg'
 import ornament from './assets/canva/ornament-transparent.png'
@@ -6,6 +6,15 @@ import monogram from './assets/canva/f94d8105bfb6798fdd722fc014b9a4b3.png'
 import socialPhoto from './assets/canva/cc22f6abf9bc75eb97460a489cb84e0b.png'
 import realTimePhoto from './assets/canva/683f329a7100db39d6ac4f11cce16aac.jpg'
 import eventFilmPhoto from './assets/canva/dfaed7edde0a855a3e36cde4ea55d146.jpg'
+import portfolioSM1 from './assets/canva/SM.jpeg'
+import portfolioSM2 from './assets/canva/SM2.jpeg'
+import portfolioSM3 from './assets/canva/SM3.jpeg'
+import portfolioKL1 from './assets/canva/K_L.jpeg'
+import portfolioKL2 from './assets/canva/K_L2.jpeg'
+import portfolioKL3 from './assets/canva/K_L3.jpeg'
+import portfolioLG1 from './assets/canva/lg_1.jpeg'
+import portfolioLG2 from './assets/canva/lg_2.jpeg'
+import portfolioLG3 from './assets/canva/lg_3.jpeg'
 
 /* ─── Ornamento SVG inline ───────────────────────────────────────────────────
    Replica as letras "ELO" enormes e translúcidas vistas no Canva:
@@ -81,7 +90,7 @@ const services = [
 
 const details = [
   {
-    title: 'Cobertura em Tempo Real',
+    title: 'Cobertura em Real Time',
     text: [
       'Produção de conteúdo para marcas, produtos e pessoas, criando presença digital com identidade e conexão.',
       'Cada produção é desenvolvida de forma personalizada, respeitando a estética e linguagem visual de cada cliente.',
@@ -103,6 +112,21 @@ const details = [
       'Cada produção é desenvolvida de acordo com a identidade e estética de cada evento.',
       'Indicado para: casamentos, eventos sociais, celebrações, experiências intimistas, eventos corporativos e lançamentos.',
     ],
+  },
+]
+
+const portfolio = [
+  {
+    title: 'S | M',
+    images: [portfolioSM2, portfolioSM1, portfolioSM3],
+  },
+  {
+    title: 'K | L',
+    images: [portfolioKL3, portfolioKL2, portfolioKL1],
+  },
+  {
+    title: 'L | G',
+    images: [portfolioLG1, portfolioLG2, portfolioLG3],
   },
 ]
 
@@ -410,6 +434,66 @@ export default function App() {
           line-height: 1.7;
           color: rgba(232,227,216,.72);
         }
+        .portfolio {
+          padding-top: clamp(64px, 9vw, 124px);
+        }
+        .portfolio .card__img,
+        .portfolio__gallery {
+          aspect-ratio: 4/5.15;
+        }
+        .portfolio__gallery {
+          position: relative;
+          overflow: hidden;
+        }
+        .portfolio__gallery img {
+          position: absolute;
+          inset: 0;
+          opacity: 0;
+        }
+        .portfolio__gallery img:first-child {
+          position: relative;
+          opacity: 1;
+        }
+        .portfolio-card:hover .portfolio__gallery img {
+          animation: portfolioSwap 3.9s ease-in-out infinite;
+        }
+        .portfolio-card:hover .portfolio__gallery img:nth-child(1) { animation-delay: 0s; }
+        .portfolio-card:hover .portfolio__gallery img:nth-child(2) { animation-delay: 1.3s; }
+        .portfolio-card:hover .portfolio__gallery img:nth-child(3) { animation-delay: 2.6s; }
+        .portfolio-card:hover .portfolio__gallery img:first-child {
+          opacity: 0;
+        }
+        .portfolio__dots {
+          position: absolute;
+          left: 18px;
+          bottom: 18px;
+          z-index: 2;
+          display: flex;
+          gap: 8px;
+        }
+        .portfolio__dots span {
+          width: 7px;
+          height: 7px;
+          border: 1px solid rgba(245,240,232,.78);
+          border-radius: 999px;
+          background: rgba(245,240,232,.28);
+        }
+        .portfolio .card__body {
+          min-height: 112px;
+          place-items: center;
+          text-align: center;
+        }
+        .portfolio .card__body h3 {
+          font-family: var(--font-sans);
+          font-size: clamp(1.3rem, 2vw, 2rem);
+          letter-spacing: .22em;
+          text-transform: uppercase;
+        }
+        @keyframes portfolioSwap {
+          0%, 8% { opacity: 0; transform: scale(1.04); }
+          16%, 38% { opacity: 1; transform: scale(1.08); }
+          46%, 100% { opacity: 0; transform: scale(1.12); }
+        }
 
         @keyframes pulse {
           0%,100% { opacity: .28; transform: scale(1); }
@@ -422,6 +506,26 @@ export default function App() {
         .details {
           background: #0f0e0c;
           padding: clamp(56px, 8vw, 110px) clamp(28px, 6vw, 96px);
+        }
+        .details__heading {
+          display: grid;
+          justify-items: center;
+          gap: 14px;
+          max-width: 1200px;
+          margin: 0 auto clamp(34px, 5vw, 64px);
+          text-align: center;
+        }
+        .details__heading h2 {
+          font-family: var(--font-serif);
+          font-size: clamp(3rem, 7vw, 6rem);
+          font-weight: 300;
+          line-height: .95;
+          color: #f5f0e8;
+        }
+        .details__heading span {
+          width: min(180px, 34vw);
+          height: 1px;
+          background: rgba(240,235,225,.32);
         }
         .details__grid {
           display: grid;
@@ -643,7 +747,11 @@ export default function App() {
         </section>
 
         {/* ── 4. DETAILS ──────────────────────────────────── */}
-        <section className="details" aria-label="Serviços detalhados">
+        <section className="details" aria-labelledby="details-title">
+          <div className="details__heading reveal">
+            <h2 id="details-title">Como Funciona</h2>
+            <span aria-hidden="true" />
+          </div>
           <div className="details__grid">
             {details.map((d, i) => (
               <article
@@ -660,7 +768,38 @@ export default function App() {
           </div>
         </section>
 
-        {/* ── 5. CONTACT ──────────────────────────────────── */}
+        {/* ── 5. PORTFOLIO ───────────────────────────────── */}
+        <section className="services portfolio" aria-labelledby="portfolio-title">
+          <div className="services__heading reveal">
+            <img src={monogram} alt="" />
+            <h2 id="portfolio-title">Portfólio</h2>
+          </div>
+          <div className="services__grid">
+            {portfolio.map((item, i) => (
+              <article
+                className={`card portfolio-card reveal delay-${i + 1}`}
+                key={item.title}
+              >
+                <div className="card__img portfolio__gallery">
+                  {item.images.map((image, imageIndex) => (
+                    <img src={image} alt="" key={image} style={{ '--image-index': imageIndex }} />
+                  ))}
+                  <span className="card__num">{String(i + 1).padStart(2, '0')}</span>
+                  <div className="portfolio__dots" aria-hidden="true">
+                    {item.images.map((image) => (
+                      <span key={`${item.title}-${image}`} />
+                    ))}
+                  </div>
+                </div>
+                <div className="card__body">
+                  <h3>{item.title}</h3>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ── 6. CONTACT ──────────────────────────────────── */}
         {/*
           Ornamentos SVG inline — arcos finos e cinza translúcido
           como na IMAGEM 1 de referência. Sem PNG filtrado, sem traço grosso.
