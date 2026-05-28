@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import logo from './assets/canva/001e70fae41cef8345614bb039ca4eec.png'
 import heroArt from './assets/canva/1973b7529956c499ed92751f3699c009.jpg'
 import ornament from './assets/canva/ornament-transparent.png'
@@ -5,8 +6,60 @@ import monogram from './assets/canva/f94d8105bfb6798fdd722fc014b9a4b3.png'
 import socialPhoto from './assets/canva/cc22f6abf9bc75eb97460a489cb84e0b.png'
 import realTimePhoto from './assets/canva/683f329a7100db39d6ac4f11cce16aac.jpg'
 import eventFilmPhoto from './assets/canva/dfaed7edde0a855a3e36cde4ea55d146.jpg'
-import contactPhoto from './assets/canva/6db46eadaf3c9f07ae4246513d67850c.jpg'
-import './App.css'
+
+/* ─── Ornamento SVG inline ───────────────────────────────────────────────────
+   Replica as letras "ELO" enormes e translúcidas vistas no Canva:
+   arcos finos, cinza claro, sem depender do PNG filtrado.
+   Cada ornamento é um fragmento diferente do logotipo para dar variedade.
+─────────────────────────────────────────────────────────────────────────────*/
+
+/** Ornamento esquerdo: arco grande + arco menor (inspirado no "O" e no "E") */
+function OrnamentLeft({ color = 'currentColor', opacity = 0.13 }) {
+  return (
+    <svg
+      viewBox="0 0 520 680"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      style={{ display: 'block', width: '100%', height: '100%' }}
+    >
+      {/* Grande arco — "O" */}
+      <circle cx="260" cy="400" r="230" stroke={color} strokeWidth="1.6" opacity={opacity} />
+      {/* Arco médio recortado — fragmento do "E" */}
+      <path
+        d="M 30 160 Q 80 80 200 110"
+        stroke={color}
+        strokeWidth="1.4"
+        opacity={opacity * 0.7}
+        strokeLinecap="round"
+      />
+      {/* Traço horizontal do "E" */}
+      <line x1="30" y1="160" x2="180" y2="160" stroke={color} strokeWidth="1.2" opacity={opacity * 0.5} />
+      <line x1="30" y1="200" x2="140" y2="200" stroke={color} strokeWidth="1.2" opacity={opacity * 0.5} />
+      <line x1="30" y1="240" x2="180" y2="240" stroke={color} strokeWidth="1.2" opacity={opacity * 0.5} />
+      {/* Arco menor no canto inferior */}
+      <circle cx="60" cy="620" r="120" stroke={color} strokeWidth="1.4" opacity={opacity * 0.6} />
+    </svg>
+  )
+}
+
+/** Ornamento direito: dois arcos em cascata (fragmento do "O") */
+function OrnamentRight({ color = 'currentColor', opacity = 0.13 }) {
+  return (
+    <svg
+      viewBox="0 0 420 580"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      style={{ display: 'block', width: '100%', height: '100%' }}
+    >
+      <circle cx="220" cy="180" r="190" stroke={color} strokeWidth="1.6" opacity={opacity} />
+      <circle cx="280" cy="420" r="130" stroke={color} strokeWidth="1.3" opacity={opacity * 0.65} />
+    </svg>
+  )
+}
+
+/* ─── Dados ──────────────────────────────────────────────────────────────────*/
 
 const services = [
   {
@@ -53,97 +106,592 @@ const details = [
   },
 ]
 
-function App() {
-  return (
-    <main className="site-shell">
-      <section className="hero-section panel" aria-labelledby="hero-title">
-        <img className="hero-bg" src={heroArt} alt="" />
-        <div className="hero-shade" />
-        <div className="hero-center">
-          <img className="hero-logo reveal delay-1" src={logo} alt="ELO" />
-          <h1 id="hero-title" className="reveal delay-2">
-            Creativity and Arts
-          </h1>
-          <div className="hero-cta reveal delay-2">Eternizando o sagrado</div>
-        </div>
-      </section>
+/* ─── Scroll reveal ──────────────────────────────────────────────────────────*/
 
-      <section className="about-section panel" aria-labelledby="about-title">
-        <div className="about-frame">
-          <div className="about-mark reveal">
-            <img src={ornament} alt="" />
-          </div>
-          <div className="about-copy reveal">
-            <h2 id="about-title">Quem somos</h2>
-            <p>
-              A ELO nasce da conexão entre duas amigas movidas por um mesmo
-              propósito: registrar, comunicar e eternizar aquilo que é sagrado.
-            </p>
-            <p>
-              Acreditamos que existem momentos que não podem apenas ser vistos,
-              eles precisam ser sentidos, lembrados e vividos novamente através
-              da memória.
-            </p>
-            <p>
-              Por isso, usamos um olhar sensível e intencional para transformar
-              conexões reais em narrativas autênticas, carregadas de significado,
-              beleza e verdade.
-            </p>
-            <p>
-              Mais do que criar imagens, buscamos eternizar sentimentos, detalhes
-              e atmosferas que tornam cada história única.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="services-section panel" aria-labelledby="services-title">
-        <div className="section-heading reveal">
-          <img src={monogram} alt="" />
-          <h2 id="services-title">O que fazemos?</h2>
-        </div>
-        <div className="service-grid">
-          {services.map((service, index) => (
-            <article className="service-card reveal" style={{ '--i': index }} key={service.title}>
-              <div className="service-image">
-                <img src={service.image} alt="" />
-                <span>{String(index + 1).padStart(2, '0')}</span>
-              </div>
-              <div className="service-content">
-                <h3>{service.title}</h3>
-                <p>{service.text}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="details-section panel" aria-label="Servicos detalhados">
-        <div className="detail-stack">
-          {details.map((detail, index) => (
-            <article className="detail-card reveal" style={{ '--i': index }} key={detail.title}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <h3>{detail.title}</h3>
-              {detail.text.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="contact-section panel" aria-labelledby="contact-title">
-        <img className="contact-bg" src={contactPhoto} alt="" />
-        <div className="contact-content reveal">
-          <p className="eyebrow">ELO Creativity and Art</p>
-          <h2 id="contact-title">Fale conosco</h2>
-          <a href="https://www.instagram.com/elocreativity.arts/" target="_blank" rel="noreferrer">
-            Fale conosco
-          </a>
-        </div>
-      </section>
-    </main>
-  )
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal')
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('revealed')
+            io.unobserve(e.target)
+          }
+        })
+      },
+      { threshold: 0.12 }
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
 }
 
-export default App
+/* ─── App ────────────────────────────────────────────────────────────────────*/
+
+export default function App() {
+  useReveal()
+
+  return (
+    <>
+      {/* Fonte elegante via Google Fonts */}
+      <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+      />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet"
+      />
+
+      <style>{`
+        /* ── Reset & tokens ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        :root {
+          --cream:      #f0ebe0;
+          --cream-dark: #e8e2d6;
+          --ink:        #1a1a1a;
+          --ink-soft:   #2e2e2e;
+          --muted:      rgba(26,26,26,0.55);
+          --line:       rgba(26,26,26,0.14);
+          --font-serif: 'Cormorant Garamond', Georgia, serif;
+          --font-sans:  'Montserrat', system-ui, sans-serif;
+        }
+
+        body {
+          background: var(--cream);
+          color: var(--ink);
+          font-family: var(--font-sans);
+          min-width: 320px;
+          overflow-x: hidden;
+        }
+
+        img { display: block; max-width: 100%; }
+        a   { color: inherit; text-decoration: none; }
+
+        /* ── Reveal animation ── */
+        .reveal {
+          opacity: 0;
+          transform: translateY(32px);
+          transition: opacity 900ms cubic-bezier(0.2,0.8,0.2,1),
+                      transform 900ms cubic-bezier(0.2,0.8,0.2,1);
+        }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+        .reveal.delay-1  { transition-delay: 180ms; }
+        .reveal.delay-2  { transition-delay: 360ms; }
+        .reveal.delay-3  { transition-delay: 540ms; }
+
+        /* ════════════════════════════════════════════════════
+           1. HERO — fundo escuro com foto, logo centralizado
+        ════════════════════════════════════════════════════ */
+        .hero {
+          position: relative;
+          display: grid;
+          place-items: center;
+          min-height: 100svh;
+          text-align: center;
+          overflow: hidden;
+          isolation: isolate;
+        }
+        .hero__bg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center 47%;
+          filter: grayscale(1) brightness(0.6) contrast(1.1);
+          animation: slowZoom 22s ease-in-out infinite alternate;
+          z-index: -2;
+        }
+        .hero__shade {
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          background:
+            linear-gradient(90deg,  rgba(0,0,0,.28) 0%, rgba(0,0,0,.04) 50%, rgba(0,0,0,.28) 100%),
+            linear-gradient(180deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.02) 42%, rgba(0,0,0,.24) 100%);
+        }
+        .hero__center {
+          display: grid;
+          gap: clamp(18px, 2.4vw, 38px);
+          place-items: center;
+          width: min(86vw, 760px);
+          color: #f5f0e8;
+        }
+        .hero__logo {
+          width: min(42vw, 560px);
+          min-width: 280px;
+          filter: drop-shadow(0 18px 36px rgba(0,0,0,.36));
+          animation: fadeDown 1.1s cubic-bezier(0.2,0.8,0.2,1) both;
+        }
+        .hero__subtitle {
+          font-family: var(--font-sans);
+          font-size: clamp(.75rem, 1.1vw, 1rem);
+          font-weight: 400;
+          letter-spacing: .38em;
+          text-transform: uppercase;
+          color: rgba(245,240,232,.82);
+          animation: fadeDown 1.1s cubic-bezier(0.2,0.8,0.2,1) .18s both;
+        }
+        .hero__cta {
+          margin-top: 8px;
+          border: 1.5px solid rgba(245,240,232,.8);
+          padding: 16px 52px;
+          font-family: var(--font-sans);
+          font-size: clamp(.78rem, 1vw, .95rem);
+          font-weight: 400;
+          letter-spacing: .16em;
+          text-transform: uppercase;
+          color: rgba(245,240,232,.9);
+          background: rgba(0,0,0,.08);
+          cursor: default;
+          animation: fadeDown 1.1s cubic-bezier(0.2,0.8,0.2,1) .36s both;
+        }
+
+        @keyframes fadeDown {
+          from { opacity: 0; transform: translateY(-20px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slowZoom {
+          from { transform: scale(1); }
+          to   { transform: scale(1.07); }
+        }
+
+        /* ════════════════════════════════════════════════════
+           2. ABOUT — fundo escuro, ornamento PNG à esquerda
+        ════════════════════════════════════════════════════ */
+        .about {
+          position: relative;
+          background: #0e0d0b;
+          overflow: hidden;
+          padding: clamp(72px, 10vw, 140px) clamp(28px, 6vw, 96px);
+        }
+        .about__frame {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: clamp(32px, 5vw, 96px);
+          align-items: center;
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+        .about__ornament-wrap {
+          position: relative;
+          width: 100%;
+          /* empurra levemente para fora da borda esquerda */
+          margin-left: clamp(-120px, -8vw, -60px);
+        }
+        .about__ornament-wrap img {
+          width: 100%;
+          max-width: none;
+          /* PNG original do cliente — mantém como está */
+          opacity: 1;
+          filter: brightness(1.05);
+        }
+        .about__copy {
+          display: grid;
+          gap: clamp(20px, 2.8vw, 36px);
+          color: #e8e3d8;
+        }
+        .eyebrow {
+          font-size: .72rem;
+          letter-spacing: .22em;
+          text-transform: uppercase;
+          color: rgba(232,227,216,.52);
+        }
+        .about__copy h2 {
+          font-family: var(--font-serif);
+          font-size: clamp(3.8rem, 6.5vw, 6.8rem);
+          font-weight: 400;
+          line-height: .96;
+          color: #f5f0e8;
+        }
+        .about__copy p {
+          font-size: clamp(1.05rem, 1.4vw, 1.45rem);
+          font-weight: 300;
+          letter-spacing: .04em;
+          line-height: 1.52;
+          color: rgba(232,227,216,.78);
+        }
+
+        /* ════════════════════════════════════════════════════
+           3. SERVICES — fundo escuro, grid 3 colunas
+        ════════════════════════════════════════════════════ */
+        .services {
+          background: #0e0d0b;
+          padding: clamp(64px, 9vw, 120px) clamp(28px, 6vw, 96px);
+          display: grid;
+          gap: clamp(48px, 6vw, 80px);
+        }
+        .services__heading {
+          display: grid;
+          gap: 18px;
+          justify-items: center;
+          text-align: center;
+          color: #f5f0e8;
+        }
+        .services__heading img {
+          width: clamp(64px, 5.5vw, 96px);
+          opacity: .38;
+          animation: pulse 5s ease-in-out infinite;
+        }
+        .services__heading h2 {
+          font-family: var(--font-serif);
+          font-size: clamp(3.2rem, 5.5vw, 6rem);
+          font-weight: 400;
+          line-height: 1;
+          color: #f5f0e8;
+        }
+        .services__grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0,1fr));
+          gap: clamp(16px, 2vw, 28px);
+          max-width: 1200px;
+          margin: 0 auto;
+          width: 100%;
+        }
+        .card {
+          position: relative;
+          display: grid;
+          grid-template-rows: auto 1fr;
+          border: 1px solid rgba(240,235,225,.18);
+          background: rgba(0,0,0,.45);
+          overflow: hidden;
+          transition: transform 400ms ease, border-color 400ms ease;
+        }
+        .card:hover { transform: translateY(-7px); border-color: rgba(240,235,225,.45); }
+        .card__img {
+          position: relative;
+          overflow: hidden;
+          aspect-ratio: 4/4.8;
+        }
+        .card__img img {
+          width: 100%; height: 100%;
+          object-fit: cover;
+          filter: saturate(.48) brightness(.72) contrast(1.08);
+          transition: transform 700ms ease, filter 700ms ease;
+        }
+        .card:hover .card__img img {
+          transform: scale(1.06);
+          filter: saturate(.68) brightness(.82) contrast(1.1);
+        }
+        .card__img::after {
+          content: '';
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.68));
+        }
+        .card__num {
+          position: absolute;
+          right: 16px; bottom: 14px;
+          z-index: 1;
+          font-family: var(--font-serif);
+          font-size: clamp(2rem, 3.5vw, 3.8rem);
+          color: rgba(245,240,232,.82);
+          line-height: 1;
+        }
+        .card__body {
+          display: grid;
+          gap: 14px;
+          padding: clamp(20px, 2.4vw, 32px);
+          color: #e8e3d8;
+        }
+        .card__body h3 {
+          font-family: var(--font-serif);
+          font-size: clamp(1.4rem, 2.2vw, 2rem);
+          font-weight: 400;
+          line-height: 1.08;
+          color: #f5f0e8;
+        }
+        .card__body p {
+          font-size: clamp(.9rem, 1.1vw, 1.02rem);
+          font-weight: 300;
+          line-height: 1.7;
+          color: rgba(232,227,216,.72);
+        }
+
+        @keyframes pulse {
+          0%,100% { opacity: .28; transform: scale(1); }
+          50%      { opacity: .48; transform: scale(1.04); }
+        }
+
+        /* ════════════════════════════════════════════════════
+           4. DETAILS — grid 3 colunas com separadores
+        ════════════════════════════════════════════════════ */
+        .details {
+          background: #0f0e0c;
+          padding: clamp(56px, 8vw, 110px) clamp(28px, 6vw, 96px);
+        }
+        .details__grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0,1fr));
+          gap: 1px;
+          max-width: 1200px;
+          margin: 0 auto;
+          background: rgba(240,235,225,.12);
+          border: 1px solid rgba(240,235,225,.12);
+        }
+        .detail-card {
+          display: grid;
+          align-content: start;
+          gap: 16px;
+          min-height: 520px;
+          padding: clamp(24px, 3vw, 42px);
+          background: #0f0e0c;
+          color: #e8e3d8;
+        }
+        .detail-card__num {
+          font-family: var(--font-serif);
+          font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+          color: rgba(232,227,216,.3);
+          line-height: 1;
+        }
+        .detail-card h3 {
+          font-family: var(--font-serif);
+          font-size: clamp(1.3rem, 2vw, 1.9rem);
+          font-weight: 400;
+          line-height: 1.1;
+          color: #f5f0e8;
+        }
+        .detail-card p {
+          font-size: clamp(.9rem, 1.1vw, 1.02rem);
+          font-weight: 300;
+          line-height: 1.72;
+          color: rgba(232,227,216,.65);
+        }
+
+        /* ════════════════════════════════════════════════════
+           5. CONTACT — fundo CREME, ornamentos SVG finos
+        ════════════════════════════════════════════════════ */
+        .contact {
+          position: relative;
+          display: grid;
+          place-items: center;
+          min-height: 80svh;
+          overflow: hidden;
+          background: var(--cream);
+          text-align: center;
+          isolation: isolate;
+        }
+
+        /* Ornamentos SVG posicionados nas laterais */
+        .contact__orn {
+          position: absolute;
+          pointer-events: none;
+          z-index: 0;
+        }
+        /* Esquerdo: grande, saindo pela borda inferior-esquerda */
+        .contact__orn--left {
+          left: -6%;
+          bottom: -12%;
+          width: clamp(280px, 34vw, 520px);
+          /* Cor: cinza escuro translúcido sobre fundo creme */
+          color: #1a1a1a;
+        }
+        /* Direito: menor, canto superior-direito */
+        .contact__orn--right {
+          right: -5%;
+          top: -8%;
+          width: clamp(200px, 26vw, 400px);
+          color: #1a1a1a;
+        }
+
+        .contact__content {
+          position: relative;
+          z-index: 1;
+          display: grid;
+          gap: clamp(14px, 2vw, 28px);
+          justify-items: center;
+          width: min(86vw, 680px);
+        }
+        .contact__logo {
+          width: min(32vw, 480px);
+          min-width: 240px;
+          filter: brightness(0); /* logo preto sobre fundo creme */
+        }
+        .contact__subtitle {
+          font-family: var(--font-sans);
+          font-size: clamp(.7rem, .95vw, .9rem);
+          font-weight: 400;
+          letter-spacing: .38em;
+          text-transform: uppercase;
+          color: var(--ink);
+        }
+        .contact__link {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: min(100%, 400px);
+          min-height: 72px;
+          border: 1.5px solid var(--ink);
+          padding: 18px 48px;
+          font-family: var(--font-serif);
+          font-size: clamp(1.4rem, 1.7vw, 1.95rem);
+          font-weight: 400;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+          text-decoration: underline;
+          text-underline-offset: .14em;
+          color: var(--ink);
+          background: transparent;
+          transition: background 250ms ease, color 250ms ease, transform 250ms ease;
+        }
+        .contact__link:hover {
+          background: var(--ink);
+          color: var(--cream);
+          transform: translateY(-2px);
+        }
+
+        /* ════════════════════════════════════════════════════
+           Responsivo
+        ════════════════════════════════════════════════════ */
+        @media (max-width: 900px) {
+          .about__frame,
+          .services__grid,
+          .details__grid {
+            grid-template-columns: 1fr;
+          }
+          .about__ornament-wrap {
+            margin-left: -10vw;
+            justify-self: center;
+          }
+          .detail-card { min-height: auto; }
+        }
+
+        @media (max-width: 520px) {
+          .hero__logo  { min-width: 0; width: min(78vw, 340px); }
+          .contact__logo { min-width: 0; }
+          .contact__link { min-width: min(100%, 280px); min-height: 60px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after {
+            animation-duration: 1ms !important;
+            transition-duration: 1ms !important;
+          }
+        }
+      `}</style>
+
+      <main>
+
+        {/* ── 1. HERO ─────────────────────────────────────── */}
+        <section className="hero" aria-labelledby="hero-title">
+          <img className="hero__bg" src={heroArt} alt="" />
+          <div className="hero__shade" />
+          <div className="hero__center">
+            <img className="hero__logo" src={logo} alt="ELO" />
+            <p className="hero__subtitle" id="hero-title">Creativity and Arts</p>
+            <div className="hero__cta">Eternizando o sagrado</div>
+          </div>
+        </section>
+
+        {/* ── 2. ABOUT ────────────────────────────────────── */}
+        <section className="about" aria-labelledby="about-title">
+          <div className="about__frame">
+            <div className="about__ornament-wrap reveal">
+              <img src={ornament} alt="" />
+            </div>
+            <div className="about__copy reveal delay-1">
+              <p className="eyebrow">Nossa história</p>
+              <h2 id="about-title">Quem<br />somos</h2>
+              <p>
+                A ELO nasce da conexão entre duas amigas movidas por um mesmo
+                propósito: registrar, comunicar e eternizar aquilo que é sagrado.
+              </p>
+              <p>
+                Acreditamos que existem momentos que não podem apenas ser vistos —
+                eles precisam ser sentidos, lembrados e vividos novamente através
+                da memória.
+              </p>
+              <p>
+                Por isso, usamos um olhar sensível e intencional para transformar
+                conexões reais em narrativas autênticas, carregadas de significado,
+                beleza e verdade.
+              </p>
+              <p>
+                Mais do que criar imagens, buscamos eternizar sentimentos, detalhes
+                e atmosferas que tornam cada história única.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 3. SERVICES ─────────────────────────────────── */}
+        <section className="services" aria-labelledby="services-title">
+          <div className="services__heading reveal">
+            <img src={monogram} alt="" />
+            <h2 id="services-title">O que fazemos?</h2>
+          </div>
+          <div className="services__grid">
+            {services.map((s, i) => (
+              <article
+                className={`card reveal delay-${i + 1}`}
+                key={s.title}
+              >
+                <div className="card__img">
+                  <img src={s.image} alt="" />
+                  <span className="card__num">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <div className="card__body">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ── 4. DETAILS ──────────────────────────────────── */}
+        <section className="details" aria-label="Serviços detalhados">
+          <div className="details__grid">
+            {details.map((d, i) => (
+              <article
+                className={`detail-card reveal delay-${i + 1}`}
+                key={d.title}
+              >
+                <span className="detail-card__num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{d.title}</h3>
+                {d.text.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ── 5. CONTACT ──────────────────────────────────── */}
+        {/*
+          Ornamentos SVG inline — arcos finos e cinza translúcido
+          como na IMAGEM 1 de referência. Sem PNG filtrado, sem traço grosso.
+        */}
+        <section className="contact" aria-labelledby="contact-title">
+
+          {/* Ornamento esquerdo — arcos elegantes, cinza claro */}
+          <div className="contact__orn contact__orn--left">
+            <OrnamentLeft color="#1a1a1a" opacity={0.12} />
+          </div>
+
+          {/* Ornamento direito */}
+          <div className="contact__orn contact__orn--right">
+            <OrnamentRight color="#1a1a1a" opacity={0.10} />
+          </div>
+
+          <div className="contact__content reveal">
+            <img className="contact__logo" src={logo} alt="ELO" />
+            <p className="contact__subtitle" id="contact-title">Creativity and Arts</p>
+            <a
+              className="contact__link"
+              href="https://www.instagram.com/elocreativity.arts/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Fale conosco
+            </a>
+          </div>
+        </section>
+
+      </main>
+    </>
+  )
+}
